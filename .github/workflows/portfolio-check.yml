@@ -1,0 +1,37 @@
+name: Flutter portfolio checks
+on:
+  pull_request:
+    branches: [develop, main]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        project:
+          - 01-week-1-mobile-development-ecosystem-flutter-refresh
+          - 02-week-2-declarative-ui-responsive-design
+          - 03-week-3-navigation-state-management
+          - 04-week-4-networking-rest-api
+          - 05-week-5-local-storage-offline-first
+          - 06-week-6-authentication-security-fcm
+          - 07-week-7-clean-architecture
+          - 08-week-8-mid-project-review
+          - 09-week-9-ai-assisted-development
+          - 10-week-10-ai-feature-integration
+          - 11-week-11-performance-optimization
+          - 12-week-12-testing-quality-assurance
+    defaults:
+      run:
+        working-directory: ${{ matrix.project }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.2'
+          channel: stable
+      - run: flutter pub get
+      - run: flutter analyze
+      - if: hashFiles(format('{0}/test/**/*_test.dart', matrix.project)) != ''
+        run: flutter test
