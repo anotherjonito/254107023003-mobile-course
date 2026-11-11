@@ -1,0 +1,13 @@
+**/.dart_tool/
+**/build/
+**/coverage/
+**/.flutter-plugins-dependencies
+**/google-services.json
+**/GoogleService-Info.plist
+**/firebase_options.dart
+**/.env
+**/.env.*
+**/*service-account*.json
+**/*firebase-adminsdk*.json
+**/*.jks
+**/key.properties
